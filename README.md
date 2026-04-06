@@ -1,24 +1,19 @@
-# 🏥 Medical AI Decision Support System
+# Medical AI Decision Support System
 
 > **Author:** Ghaife Mabu Ruth | ruthghaifemaburuth@gmail.com  
 > **Institution:** GNA University, Phagwara, India (B.Sc. Information Technology)  
-> **TEEP Domains Covered:** Precision Medicine · AI Healthcare · Big Data · Clinical Analytics
+> **Domains Covered:** Precision Medicine · AI Healthcare · Big Data · Clinical Analytics
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 A complete AI-powered clinical decision support platform demonstrating precision medicine analytics through two independent predictive tasks: **diabetes risk classification** and **30-day hospital readmission prediction**. Built using six ML models with full model comparison, calibration analysis, feature explainability, and a population health dashboard.
 
-This project directly mirrors the research conducted at:
-- **Feng Chia University TEEP #1543** — AI + LLM for precision medicine with partner hospitals
-- **Fu Jen Catholic University TEEP #1604** — AI-Driven 3D Knowledge Sphere for Healthcare Decision Systems
-- **Chang Gung University TEEP #956** — ML for reliability prediction in electronic/biomedical systems
-- **Taipei Medical University programs** — Clinical data analytics and AI-driven decision support
 
 ---
 
-## 🎯 What This Project Demonstrates
+## What This Project Demonstrates
 
 | Module | Task | Key Metric |
 |--------|------|-----------|
@@ -30,7 +25,7 @@ This project directly mirrors the research conducted at:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 project2_medical_ai/
@@ -54,7 +49,7 @@ project2_medical_ai/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 git clone https://github.com/ruthghaife/medical-ai-decision-support.git
@@ -68,7 +63,7 @@ python analysis.py
 
 ---
 
-## 📊 Key Results
+## Key Results
 
 **Diabetes Prediction:**
 - Random Forest: AUC ~0.87 | Most important features: Glucose, BMI, Diabetes Pedigree Function
@@ -81,7 +76,7 @@ python analysis.py
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ```
 Python 3.x · Scikit-learn · Pandas · NumPy · Matplotlib · Seaborn
@@ -89,8 +84,8 @@ Python 3.x · Scikit-learn · Pandas · NumPy · Matplotlib · Seaborn
 
 ---
 
-## 📬 Contact
+## Contact
 
 **Ghaife Mabu Ruth**  
 ruthghaifemaburuth@gmail.com | +91 9501385794  
-🇨🇲 Cameroon → 🇮🇳 GNA University, India → 🇹🇼 Taiwan (target)
+🇨🇲 Cameroon → 🇮🇳 GNA University, India 
