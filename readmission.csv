@@ -1,0 +1,110 @@
+"""
+Medical Dataset Generator
+Generates two synthetic clinical datasets:
+  1. diabetes_risk.csv  — patient vitals + diabetes risk label
+  2. readmission.csv    — hospital readmission risk features
+No external internet required.
+"""
+
+import numpy as np
+import pandas as pd
+import os
+
+np.random.seed(2024)
+
+BASE = os.path.dirname(__file__)
+OUT  = BASE
+
+
+def generate_diabetes(n=2000):
+    age     = np.random.randint(20, 80, n)
+    bmi     = np.round(np.random.normal(27.5, 5.5, n).clip(16, 50), 1)
+    glucose = np.random.normal(110, 28, n).clip(60, 300).round(1)
+    bp      = np.random.normal(75, 12, n).clip(50, 120).round(1)     # diastolic
+    insulin = np.random.exponential(80, n).clip(0, 500).round(1)
+    skin_thickness = np.random.normal(23, 8, n).clip(0, 60).round(1)
+    dpf     = np.round(np.random.uniform(0.08, 2.5, n), 3)           # Diabetes Pedigree Function
+    preg    = np.random.randint(0, 14, n)
+
+    # Nonlinear outcome model
+    log_odds = (-6.5
+                + 0.04  * age
+                + 0.09  * bmi
+                + 0.025 * glucose
+                + 0.02  * insulin * 0.01
+                + 0.8   * dpf
+                + 0.05  * preg
+                - 0.01  * bp
+                + np.random.normal(0, 0.5, n))
+    prob    = 1 / (1 + np.exp(-log_odds))
+    outcome = (prob > 0.5).astype(int)
+
+    df = pd.DataFrame({
+        "patient_id":      [f"P{i:04d}" for i in range(n)],
+        "age":             age,
+        "bmi":             bmi,
+        "glucose":         glucose,
+        "blood_pressure":  bp,
+        "insulin":         insulin,
+        "skin_thickness":  skin_thickness,
+        "diabetes_pedigree": dpf,
+        "pregnancies":     preg,
+        "diabetic":        outcome,
+    })
+    return df
+
+
+def generate_readmission(n=1500):
+    age      = np.random.randint(18, 90, n)
+    los      = np.random.geometric(0.25, n).clip(1, 30)    # length of stay (days)
+    n_prev   = np.random.poisson(1.2, n).clip(0, 10)       # previous admissions
+    n_diag   = np.random.randint(1, 9, n)                  # number of diagnoses
+    n_meds   = np.random.randint(1, 20, n)                 # number of medications
+    n_proc   = np.random.randint(0, 7, n)                  # procedures during stay
+    hba1c    = np.random.normal(7.2, 1.5, n).clip(4, 14).round(1)
+    a1c_change = np.random.choice(["none","up","down","steady"], n,
+                                  p=[0.40, 0.20, 0.20, 0.20])
+    gender   = np.random.choice(["Male","Female"], n)
+    insur    = np.random.choice(["Medicare","Medicaid","Private","Self-pay"], n,
+                                p=[0.35, 0.25, 0.30, 0.10])
+    adm_type = np.random.choice(["Emergency","Elective","Urgent"], n,
+                                p=[0.50, 0.30, 0.20])
+
+    # Readmission within 30 days
+    log_odds = (-3.0
+                + 0.02  * age
+                + 0.15  * los
+                + 0.40  * n_prev
+                + 0.08  * n_diag
+                - 0.04  * n_meds
+                + 0.10  * n_proc
+                + 0.12  * hba1c
+                + np.random.normal(0, 0.6, n))
+    prob     = 1 / (1 + np.exp(-log_odds))
+    readmit  = (prob > 0.50).astype(int)
+
+    df = pd.DataFrame({
+        "patient_id":        [f"H{i:04d}" for i in range(n)],
+        "age":               age,
+        "gender":            gender,
+        "insurance":         insur,
+        "admission_type":    adm_type,
+        "length_of_stay":    los,
+        "n_prev_admissions": n_prev,
+        "n_diagnoses":       n_diag,
+        "n_medications":     n_meds,
+        "n_procedures":      n_proc,
+        "hba1c":             hba1c,
+        "a1c_change":        a1c_change,
+        "readmitted_30d":    readmit,
+    })
+    return df
+
+
+if __name__ == "__main__":
+    db = generate_diabetes(2000)
+    re = generate_readmission(1500)
+    db.to_csv(os.path.join(OUT, "diabetes_risk.csv"),   index=False)
+    re.to_csv(os.path.join(OUT, "readmission.csv"),     index=False)
+    print(f"diabetes_risk.csv  : {len(db)} records | {db['diabetic'].mean()*100:.1f}% positive")
+    print(f"readmission.csv    : {len(re)} records | {re['readmitted_30d'].mean()*100:.1f}% readmitted")
